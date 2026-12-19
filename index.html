@@ -201,8 +201,8 @@ html[data-world="alpha"] .pat-alpha,html[data-world="beta"] .pat-beta,html[data-
 .p-edu{grid-column:span 5}
 .p-exp{grid-column:span 7}
 .p-skills{grid-column:span 12}
-.p-proj{grid-column:span 7}
-.p-cert{grid-column:span 5}
+.p-proj{grid-column:span 12}
+.p-cert{grid-column:span 12}
 @media (max-width:900px){.grid>.panel{grid-column:1/-1}}
 .facts{display:grid;gap:.9rem}
 .facts dt{font:600 .74rem/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
@@ -250,6 +250,18 @@ html[data-world="alpha"] .pat-alpha,html[data-world="beta"] .pat-beta,html[data-
 .recovered li{display:grid;gap:.15rem;animation:collapse .7s var(--ease) both}
 .recovered b{font:700 1.05rem/1.2 var(--font-display);font-stretch:92%}
 .recovered .tech{font:500 .74rem/1.3 var(--font-mono);letter-spacing:.04em;color:var(--accent)}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.projects li{display:flex;flex-direction:column;gap:.35rem;padding:1rem;border:var(--border-w) solid var(--line);border-radius:var(--radius);transition:border-color .25s,transform .25s var(--ease)}
+@media (min-width:1000px){.projects{grid-template-columns:repeat(3,1fr)}.projects li:first-child{grid-column:span 2}}
+.projects li:hover{border-color:var(--accent);transform:translateY(-2px)}
+.projects b{font:800 1.25rem/1.15 var(--font-display);font-stretch:88%}
+.projects li>span:not([class]){font-size:.93rem;line-height:1.45}
+.pkind{font:600 .68rem/1.2 var(--font-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.projects .tech{font:500 .74rem/1.3 var(--font-mono);letter-spacing:.04em;color:var(--accent);margin-top:auto;padding-top:.3rem}
+.plinks{display:inline-flex;gap:1rem;font:600 .78rem/1 var(--font-mono);letter-spacing:.04em}
+.plinks a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.plinks a:hover{color:var(--accent)}
+.exp-h{font-size:1rem;margin:1.6rem 0 .7rem;padding-top:1rem;border-top:var(--border-w) solid var(--line)}
 .stamp{display:inline-block;margin-top:.9rem;font:600 .72rem/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid currentColor;padding:.3rem .5rem}
 
 /* divergence log */
@@ -576,7 +588,7 @@ html.sheet-open{overflow:hidden}
 
   <section class="wrap">
     <h2 class="glitch" data-text="Anomaly field" data-scramble>Anomaly field</h2>
-    <p class="sect-lead muted" style="max-width:58ch;margin-bottom:1.4rem">Projects drift loose in this reality. Catch one to stabilise it and file it in the ledger. Recovered records appear in Timeline Alpha.</p>
+    <p class="sect-lead muted" style="max-width:58ch;margin-bottom:1.4rem">Creative experiments drift loose in this reality. Catch one to stabilise it and file it in the ledger. Recovered records appear in Timeline Alpha.</p>
     <div class="gwrap">
       <div class="field" id="field" role="group" aria-label="Anomaly field">
         <button class="frag ghost" id="fragGamma" type="button" aria-label="Collect the Gamma fragment"><span aria-hidden="true">◈</span></button>
@@ -728,6 +740,14 @@ const WARP={
   beta:{bg:'#FF5B24',a:'#17110D',b:'#FFF3E2'},
   gamma:{bg:'#0F0B14',a:'#FF3E9C',b:'#3DFFC8'}
 };
+const GH='https://github.com/BaSuWu69/',LIVE='https://basuwu69.github.io/';
+const PROJECTS=[
+  {title:'minigit',kind:'Version control · from scratch',desc:'A working re-implementation of Git\'s core in pure Python. Files, trees and commits are stored as SHA-1-addressed, zlib-compressed objects, so its object IDs match real Git byte for byte (checked in the test suite). Supports add, commit, status, log, branch, checkout and coloured diffs.',tech:'Python · SHA-1 · zlib · unit tests',repo:'minigit'},
+  {title:'Hash Ring',kind:'System design · visualizer',desc:'Interactive consistent hashing, the idea behind DynamoDB and Cassandra. Add or remove servers, tune virtual nodes and see exactly which keys move, compared live against naive hash mod N sharding (about 1/N of keys vs 1 − 1/N).',tech:'JavaScript · FNV-1a hashing · Canvas',repo:'hash-ring',live:'hash-ring/'},
+  {title:'Hisaab',kind:'Product · offline PWA',desc:'An installable expense splitter for trips and flatmates. Splits equally, by amount or by percentage, stores money as integer paise to avoid rounding drift, and settles a group in at most n − 1 payments with a greedy algorithm. Works fully offline.',tech:'JavaScript · Service Worker · localStorage',repo:'hisaab-expense-splitter',live:'hisaab-expense-splitter/'},
+  {title:'DBMS Visualizer',kind:'Databases · visualizer',desc:'Animated B+ tree insert and search with node splits and linked leaves, plus a normalization checker that finds candidate keys, the minimal cover and the highest normal form, and runs 3NF synthesis and BCNF decomposition.',tech:'JavaScript · B+ trees · functional dependencies',repo:'dbms-visualizer',live:'dbms-visualizer/'},
+  {title:'CPU Scheduling Simulator',kind:'Operating systems · simulator',desc:'FCFS, SJF, SRTF, Priority and Round Robin with an animated Gantt chart, per-process waiting, turnaround and response times, and a side-by-side comparison. The scheduling core is pure functions, tested against Silberschatz textbook examples.',tech:'JavaScript · Node test suite',repo:'os-scheduler-visualizer'}
+];
 const ANOM=[
   {id:'violin',label:'Violin synth',title:'Hand-tracking violin synth',desc:'A violin played with gestures. Webcam hand tracking controls the notes, with animated visuals on a concert-stage-at-midnight look.',tech:'MediaPipe Hands · Web Audio API'},
   {id:'piano',label:'Piano synth',title:'Gesture piano synth',desc:'A piano played in the air, using the same hand-tracking approach to drive note control.',tech:'MediaPipe Hands · Web Audio API'},
@@ -740,7 +760,7 @@ const DIVERGE={
   alpha:{intro:'The baseline. Every other timeline is measured against this one.',
     present:['Records: profile, education, experience','Technical skills matrix','Certifications','The observation card'],
     absent:['Thumbnail Lab','Sticker board','Anomaly field'],
-    linked:['Projects are sealed here until Gamma anomalies are stabilised','The accent colour follows palettes chosen in Beta']},
+    linked:['Creative experiments are sealed here until Gamma anomalies are stabilised','The accent colour follows palettes chosen in Beta']},
   beta:{intro:'What changes when the creative work leads. Compare this with Alpha.',
     present:['Sticker board','Thumbnail Lab','Creative toolbelt'],
     absent:['Education record','Programming skills matrix','Certifications'],
@@ -1031,11 +1051,14 @@ $('#observeBtn').addEventListener('click',()=>{
 });
 
 /* ---------- alpha projects (linked to gamma) ---------- */
+function projLinks(x){return `<span class="plinks">${x.live?`<a href="${LIVE+x.live}" target="_blank" rel="noopener">Live demo ↗</a>`:''}<a href="${GH+x.repo}" target="_blank" rel="noopener">Code ↗</a></span>`}
 function renderProjects(){
   const p=$('#projPanel'),got=ANOM.filter(a=>state.stabilized.has(a.id));
-  if(!got.length){p.innerHTML=`<h2>Projects</h2><div class="sealed"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="6" y="15" width="22" height="15" rx="2"/><path d="M11 15v-4a6 6 0 0 1 12 0v4"/></svg><p>Sealed. These records are stored in Timeline Gamma, where they drift loose. Stabilise anomalies there to recover them here.</p></div>`;return}
-  p.innerHTML=`<h2>Projects</h2><ul class="recovered">${got.map(a=>`<li><b>${a.title}</b><span>${a.desc}</span><span class="tech">${a.tech}</span></li>`).join('')}</ul><span class="stamp">Recovered from Gamma · ${got.length}/${ANOM.length}</span>`}
-function renderFlatProjects(){$('#flatProjects').innerHTML=ANOM.map(a=>`<li><b>${a.title}.</b> ${a.desc} <i>${a.tech}</i></li>`).join('')}
+  const main=`<h2>Projects</h2><ul class="projects">${PROJECTS.map(x=>`<li><span class="pkind">${x.kind}</span><b>${x.title}</b><span>${x.desc}</span><span class="tech">${x.tech}</span>${projLinks(x)}</li>`).join('')}</ul>`;
+  const exp=!got.length?`<div class="sealed"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="6" y="15" width="22" height="15" rx="2"/><path d="M11 15v-4a6 6 0 0 1 12 0v4"/></svg><p>Sealed. My creative experiments are stored in Timeline Gamma, where they drift loose. Stabilise anomalies there to recover them here.</p></div>`
+    :`<ul class="recovered">${got.map(a=>`<li><b>${a.title}</b><span>${a.desc}</span><span class="tech">${a.tech}</span></li>`).join('')}</ul><span class="stamp">Recovered from Gamma · ${got.length}/${ANOM.length}</span>`;
+  p.innerHTML=main+`<h3 class="exp-h">Creative experiments</h3>`+exp}
+function renderFlatProjects(){$('#flatProjects').innerHTML=PROJECTS.map(x=>`<li><b>${x.title}.</b> ${x.desc} <i>${x.tech}</i> ${projLinks(x)}</li>`).join('')+ANOM.map(a=>`<li><b>${a.title}.</b> ${a.desc} <i>${a.tech}</i></li>`).join('')}
 
 /* ---------- beta: board + lab ---------- */
 let zTop=10;
